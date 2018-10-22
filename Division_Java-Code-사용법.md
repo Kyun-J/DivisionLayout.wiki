@@ -1,6 +1,6 @@
-### Java code에서의 Division 사용
+## Java code에서의 Division 사용
 DivisionLayout은 Division을 Java code 상에서 제어할 수 있는 여러 공용 함수를 지니고 있으며, Division class를 통해 Division의 생성 및 속성 지정을 할 수 있습니다.
-## DivisionLayout의 public 함수 
+### DivisionLayout의 public 함수 
 DivisionLayout에는 다음의 Public 함수들이 있습니다.  
 ```java
 public Division getDivision(String name)
@@ -47,7 +47,7 @@ public void notifyDivisionChanged()
 ```
 notifyDivisionChanged는 getDivision, getAllDivision, addDivision, addDivisions 로 받거나 추가한 Division들을 적용시킵니다.  
 set이나 remove 함수들을 호출할 필요 없이, 호출했던 Division객체의 변경사항을 자동으로 DivisionLayout에 추가합니다.
-## Division 객체 사용법
+### Division 객체 사용법
 Division 객체를 사용해 Division을 생성하고 속성을 지정 할 수 있습니다.  
 실제 적용 사항은 Division_개념 및 xml사용법을 참고해 주세요.
 Division 생성시에는 반드시 name 생성자가 필요합니다. 또한 left, top, right, bottom, height, width 속성이 Object 형태로 존재합니다.  
