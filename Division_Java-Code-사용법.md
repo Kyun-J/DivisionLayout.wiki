@@ -1,5 +1,6 @@
 ### Java code에서의 Division 사용
-DivisionLayout은 Division을 Java code 상에서 제어할 수 있는 여러 공용 함수를 지니고 있으며, Division class를 통해 Division의 생성 및 속성 지정을 할 수 있습니다.  
+DivisionLayout은 Division을 Java code 상에서 제어할 수 있는 여러 공용 함수를 지니고 있으며, Division class를 통해 Division의 생성 및 속성 지정을 할 수 있습니다.
+## DivisionLayout의 public 함수 
 DivisionLayout에는 다음의 Public 함수들이 있습니다.  
 ```java
 public Division getDivision(String name)
@@ -44,5 +45,28 @@ addDivision은 Division list들을 DivisionLayout에 추가하거나 수정하�
 ```java
 public void notifyDivisionChanged()
 ```
-getDivision, getAllDivision, addDivision, addDivisions 로 받거나 추가한 Division들을 적용시킵니다.  
+notifyDivisionChanged는 getDivision, getAllDivision, addDivision, addDivisions 로 받거나 추가한 Division들을 적용시킵니다.  
 set이나 remove 함수들을 호출할 필요 없이, 호출했던 Division객체의 변경사항을 자동으로 DivisionLayout에 추가합니다.
+## Division 객체 사용법
+Division 객체를 사용해 Division을 생성하고 속성을 지정 할 수 있습니다.  
+실제 적용 사항은 Division_개념 및 xml사용법을 참고해 주세요.
+Division 생성시에는 반드시 name 생성자가 필요합니다. 또한 left, top, right, bottom, height, width 속성이 Object 형태로 존재합니다.  
+left, top, right, bottom에 Number형식을 삽입하면, 비율 지정 방식으로 동작합니다.  
+또한 "100dp", "10px" 같은 dp 혹은 px를 붙인 String을 삽입하면, 직접 지정 방식으로 동작합니다.   
+마지막으로 다른 객체의 position을 삽입하면, 상대 지정 방식으로 동작합니다.
+```java
+Division div = new Division("div1"); //division 생성
+Division div2 = new Division("div2");
+div.setLeft(1F); //비율 지정
+div.setTop("100dp"); //직접 지정
+div.setRight(div2.getLeftPosition()); //상대 지정
+```
+height, width 속성에 Number 형식을 삽입하면, 비율 지정 방식으로 동작하며.  
+"100dp", "10px" 같은 dp 혹은 px를 붙인 String을 삽입하면, 직접 지정 방식으로 동작하고.
+Division.WRAP를 삽입하면 wrap_content모드로 동작합니다.
+```java
+div.setHeight(2); //비율 지정
+div.setHeight("20dp"); //직접 지정
+div.setWidth(Division.WRAP); //wrap_content
+```
+
